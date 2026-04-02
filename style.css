@@ -1,0 +1,86 @@
+:root {
+    --bg: #f4f7fa;
+    --card-bg: #ffffff;
+    --primary: #4f46e5;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --income: #10b981;
+    --expense: #f43f5e;
+    --border: #e2e8f0;
+    --radius: 16px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-main);
+}
+
+.dashboard-container { display: flex; min-height: 100vh; }
+
+/* Sidebar Styles */
+.sidebar {
+    width: 260px;
+    background: var(--card-bg);
+    border-right: 1px solid var(--border);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.5rem; margin-bottom: 3rem; }
+.logo-icon { background: var(--primary); color: white; padding: 8px; border-radius: 12px; }
+
+.nav-links { list-style: none; flex: 1; }
+.nav-links li { 
+    display: flex; align-items: center; gap: 12px; padding: 12px; 
+    color: var(--text-muted); cursor: pointer; border-radius: 12px; margin-bottom: 5px;
+}
+.nav-links li.active { background: #eff6ff; color: var(--primary); font-weight: 600; }
+
+.role-switcher { background: var(--bg); padding: 15px; border-radius: 12px; }
+.role-switcher label { font-size: 10px; font-weight: 800; color: var(--text-muted); display: block; margin-bottom: 8px; }
+.role-switcher select { width: 100%; padding: 8px; border: 1px solid var(--border); border-radius: 8px; outline: none; }
+
+/* Main Content */
+.content { flex: 1; padding: 3rem; max-width: 1200px; margin: 0 auto; }
+
+.main-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2.5rem; }
+.welcome h1 { font-size: 2.5rem; letter-spacing: -1px; }
+
+.btn-primary { 
+    background: var(--primary); color: white; border: none; padding: 12px 24px; 
+    border-radius: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px;
+}
+
+/* Bento Cards */
+.card { background: var(--card-bg); padding: 1.5rem; border-radius: var(--radius); border: 1px solid var(--border); }
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
+
+.label { font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+h2 { font-family: 'JetBrains Mono', monospace; font-size: 2rem; margin: 8px 0; }
+.income-text { color: var(--income); }
+.expense-text { color: var(--expense); }
+
+.middle-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+
+/* Chart Simulation */
+.bar-chart { display: flex; align-items: flex-end; gap: 10px; height: 180px; padding-top: 20px; }
+.bar { flex: 1; background: #e2e8f0; border-radius: 4px 4px 0 0; position: relative; min-height: 5px; }
+.bar:hover { background: var(--primary); }
+
+/* Table */
+.table-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.search-box { position: relative; }
+.search-box i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); width: 16px; }
+.search-box input { padding: 10px 10px 10px 40px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); outline: none; width: 250px; }
+
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; padding: 12px; color: var(--text-muted); font-size: 11px; border-bottom: 1px solid var(--border); }
+td { padding: 16px 12px; border-bottom: 1px solid #f8fafc; font-size: 14px; }
+
+.hidden { display: none; }
+.text-right { text-align: right; }
+.text-center { text-align: center; }

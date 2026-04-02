@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrack // Vanilla Pro</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <nav class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"><i data-lucide="zap"></i></div>
+                <span>FIN.</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active"><i data-lucide="layout-grid"></i> Overview</li>
+                <li><i data-lucide="bar-chart-3"></i> Analytics</li>
+                <li><i data-lucide="wallet"></i> Wallet</li>
+            </ul>
+            <div class="role-switcher">
+                <label>ACCESS LEVEL</label>
+                <select id="roleSelector">
+                    <option value="admin">Administrator</option>
+                    <option value="viewer">Viewer Mode</option>
+                </select>
+            </div>
+        </nav>
+
+        <main class="content">
+            <header class="main-header">
+                <div class="welcome">
+                    <h1>Wealth Dashboard</h1>
+                    <p>Track your financial activity in real-time.</p>
+                </div>
+                <div id="adminActions">
+                    <button class="btn-primary"><i data-lucide="plus"></i> New Entry</button>
+                </div>
+                <div id="viewerNotice" class="hidden">
+                    <span class="badge-viewer"><i data-lucide="lock"></i> Read-Only</span>
+                </div>
+            </header>
+
+            <section class="stats-grid">
+                <div class="card card-balance">
+                    <span class="label">Total Balance</span>
+                    <h2 id="totalBalance">$0.00</h2>
+                    <div class="trend positive">+12.4% <i data-lucide="trending-up"></i></div>
+                </div>
+                <div class="card">
+                    <span class="label">Monthly Income</span>
+                    <h2 id="totalIncome" class="income-text">$0.00</h2>
+                </div>
+                <div class="card">
+                    <span class="label">Monthly Expenses</span>
+                    <h2 id="totalExpenses" class="expense-text">$0.00</h2>
+                </div>
+            </section>
+
+            <section class="middle-grid">
+                <div class="card chart-container">
+                    <h3>Spending Pattern</h3>
+                    <div class="bar-chart" id="visualChart"></div>
+                </div>
+                <div class="card insights-card">
+                    <h3><i data-lucide="sparkles"></i> Insights</h3>
+                    <div id="insightsContent"></div>
+                </div>
+            </section>
+
+            <section class="card table-card">
+                <div class="table-header">
+                    <h3>Recent Transactions</h3>
+                    <div class="search-box">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="txSearch" placeholder="Search entries...">
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Label</th>
+                                <th>Category</th>
+                                <th class="text-right">Amount</th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="txBody"></tbody>
+                    </table>
+                    <div id="txEmpty" class="empty-state hidden">No results found.</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
